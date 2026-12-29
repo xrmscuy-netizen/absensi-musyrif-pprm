@@ -9,12 +9,12 @@
    ============================================================ */
 
 export const firebaseConfig = {
-  apiKey:            "ISI_API_KEY_ANDA",
-  authDomain:        "ISI_PROJECT_ID.firebaseapp.com",
-  projectId:         "ISI_PROJECT_ID",
-  storageBucket:     "ISI_PROJECT_ID.appspot.com",
-  messagingSenderId: "ISI_SENDER_ID",
-  appId:             "ISI_APP_ID"
+  apiKey: "AIzaSyCXTqsa_dNxzruyJoaML0n6mVfulQiFHe4",
+  authDomain: "absensi-musyrif-4fcdb.firebaseapp.com",
+  projectId: "absensi-musyrif-4fcdb",
+  storageBucket: "absensi-musyrif-4fcdb.firebasestorage.app",
+  messagingSenderId: "34282573393",
+  appId: "1:34282573393:web:a8b8371ad780d70c673270"
 };
 
 /* Kode setup administrator PERTAMA tidak ditulis di sini.
