@@ -427,3 +427,4 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .84rem; min-width
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
 ::-webkit-scrollbar-track { background: transparent; }
+[hidden] { display: none !important; }
