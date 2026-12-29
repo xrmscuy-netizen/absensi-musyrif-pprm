@@ -1,0 +1,20 @@
+rules_version = '2';
+
+/* ============================================================
+   ABSENSI MUSYRIF — Firebase Storage Rules
+   (dipakai bila Mode Penyimpanan Foto = Firebase Storage)
+   ============================================================ */
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Bukti operasional: check-in/out, checklist, tugas, kejadian, avatar, logo
+    match /evidence/{kind}/{uid}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.size < 1 * 1000 * 1000          // maks 1 MB (hasil kompresi kamera)
+        && request.resource.contentType == 'image/jpeg';
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
