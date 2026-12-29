@@ -22,6 +22,9 @@ import './views/leave.js';
 import './views/reports.js';
 import './views/pages.js';
 
+// Tanda bagi diagnostik inline di index.html: seluruh modul berhasil dimuat.
+window.__amBooted = true;
+
 let shellMounted = false;
 let unsubUnread = null;
 
