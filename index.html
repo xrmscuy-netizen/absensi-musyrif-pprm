@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ABSENSI MUSYRIF</title>
+  <meta name="description" content="Sistem administrasi digital jadwal piket, absensi, dan evaluasi kinerja musyrif pondok pesantren." />
+  <meta name="theme-color" content="#1e3a5f" id="meta-theme-color" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a5f'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M24 33l6 6 12-13' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Terapkan tema sebelum render pertama agar tidak terjadi kedipan (FOUC).
+    (function () {
+      try {
+        var saved = localStorage.getItem('am-theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) { /* abaikan */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="boot-splash" class="boot-splash">
+    <div class="boot-logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="72" height="72">
+        <rect width="64" height="64" rx="16" fill="var(--primary)"></rect>
+        <circle cx="32" cy="32" r="16" fill="none" stroke="#ffffff" stroke-width="4"></circle>
+        <path d="M24 33l6 6 12-13" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </div>
+    <div class="boot-name">ABSENSI MUSYRIF</div>
+    <div class="boot-sub">Memuat aplikasi…</div>
+  </div>
+
+  <div id="app"></div>
+
+  <div id="offline-banner" class="offline-banner" hidden>
+    <span class="offline-dot" aria-hidden="true"></span>
+    <span>Koneksi terputus. Beberapa data mungkin tidak termutakhirkan.</span>
+  </div>
+
+  <noscript>
+    <div style="padding:24px;font-family:system-ui">Aplikasi ini memerlukan JavaScript. Aktifkan JavaScript di Google Chrome.</div>
+  </noscript>
+
+  <script type="module" src="js/app.js"></script>
+
+  <script>
+    /* Diagnostik pemuatan (bantuan saat deployment tidak lengkap).
+       Bila modul aplikasi tidak selesai dimuat dalam 12 detik — umumnya
+       karena ada berkas yang belum terunggah ke hosting — layar ini
+       memeriksa seluruh berkas modul dan melaporkan yang hilang. */
+    (function () {
+      window.__amBoot = { errors: [] };
+      window.addEventListener('error', function (e) {
+        var m = (e && (e.message || (e.target && (e.target.src || e.target.href))) || 'kesalahan tidak diketahui');
+        window.__amBoot.errors.push(String(m).slice(0, 200));
+      });
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+      setTimeout(function () {
+        if (window.__amBooted) return; // modul aplikasi berjalan normal
+        var splash = document.getElementById('boot-splash');
+        if (!splash || splash.classList.contains('hide')) return;
+
+        var FILES = [
+          'js/app.js', 'js/app-env.js', 'js/constants.js', 'js/menu.js',
+          'js/core/camera.js', 'js/core/engine.js', 'js/core/firebase.js', 'js/core/router.js',
+          'js/core/state.js', 'js/core/theme.js', 'js/core/time.js', 'js/core/ui.js',
+          'js/services/audit.js', 'js/services/attendance.js', 'js/services/hydrate.js',
+          'js/services/journal.js', 'js/services/leave.js', 'js/services/master.js',
+          'js/services/notify.js', 'js/services/people.js', 'js/services/photos.js',
+          'js/services/reports.js', 'js/services/scheduling.js', 'js/services/tasks.js',
+          'js/views/attendance.js', 'js/views/auth.js', 'js/views/dashboards.js',
+          'js/views/journal.js', 'js/views/leave.js', 'js/views/master.js', 'js/views/pages.js',
+          'js/views/reports.js', 'js/views/scheduling.js', 'js/views/shell.js', 'js/views/tasks.js',
+          'styles.css'
+        ];
+
+        var root = document.getElementById('app');
+        root.innerHTML =
+          '<div style="min-height:100dvh;padding:28px 20px;max-width:620px;margin:0 auto">' +
+          '<h1 style="font-size:1.05rem;font-weight:800;margin:0 0 8px">Aplikasi Belum Selesai Memuat</h1>' +
+          '<p style="font-size:.86rem;color:var(--text-2);margin:0 0 14px">Pemeriksaan otomatis berjalan: memastikan seluruh berkas aplikasi dapat diakses di hosting ini…</p>' +
+          '<div id="am-diag-result" style="font-size:.86rem;color:var(--text-2)"><div class="spinner"></div></div>' +
+          '<button onclick="location.reload()" style="margin-top:16px" class="btn btn-primary">Coba Muat Ulang</button>' +
+          (window.__amBoot.errors.length
+            ? '<pre style="margin-top:14px;font-size:.72rem;white-space:pre-wrap;background:var(--surface-2);padding:10px;border-radius:8px;overflow-wrap:anywhere">' + esc(window.__amBoot.errors.join('\n')) + '</pre>'
+            : '') +
+          '</div>';
+        splash.remove();
+
+        Promise.all(FILES.map(function (f) {
+          return fetch(f, { cache: 'no-store' })
+            .then(function (r) { return { f: f, s: r.status }; })
+            .catch(function () { return { f: f, s: 'jaringan' }; });
+        })).then(function (res) {
+          var out = document.getElementById('am-diag-result');
+          if (!out) return;
+          var bad = res.filter(function (x) { return x.s !== 200; });
+          if (bad.length === 0) {
+            out.innerHTML =
+              '<p><b>Semua ' + res.length + ' berkas utama dapat diakses (HTTP 200).</b></p>' +
+              '<p style="margin-top:8px">Kemungkinan penyebab lain: koneksi ke CDN (gstatic.com) atau Firebase bermasalah. Pastikan internet stabil, lalu muat ulang. Bila berulang, coba dari browser/penyedia jaringan berbeda.</p>';
+          } else {
+            var lis = bad.map(function (x) { return '<li style="font-family:monospace;font-size:.78rem;margin:3px 0">' + esc(x.f) + ' → HTTP ' + esc(String(x.s)) + '</li>'; }).join('');
+            out.innerHTML =
+              '<p><b style="color:var(--danger)">Berkas berikut tidak dapat diakses (' + bad.length + ' berkas):</b></p>' +
+              '<ul style="padding-left:18px;margin:8px 0">' + lis + '</ul>' +
+              '<p style="margin-top:10px"><b>Cara memperbaiki:</b> unggah berkas-berkas di atas ke GitHub pada folder yang persis sama (nama folder huruf kecil semua, mis. <code>js/core</code>), tunggu Vercel menerbitkan ulang (±1 menit), lalu muat halaman ini.</p>';
+          }
+        });
+      }, 12000);
+    })();
+  </script>
+</body>
+</html>
